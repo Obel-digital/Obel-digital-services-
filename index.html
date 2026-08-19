@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Obel Digital Services — Création, assistance et solutions numériques au Burkina Faso</title>
+<meta name="description" content="Obel Digital Services : création de sites web, visuels et vidéos, assistance aux démarches en ligne (e-bulletin, eCasier), vente de livres audio et PDF, formations digitales et gestion de tontine à Ouagadougou, Burkina Faso.">
+<meta name="keywords" content="services numériques Burkina Faso, création site web Ouagadougou, création graphique, formation digitale, eCasier, e-bulletin, livre audio, ebook PDF, assistance numérique, tontine digitale">
+<meta property="og:title" content="Obel Digital Services — Solutions numériques au Burkina Faso">
+<meta property="og:description" content="Création, assistance et solutions numériques pour particuliers, professionnels et entreprises.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%230E1512%22/><text x=%2250%22 y=%2266%22 font-size=%2258%22 fill=%22%23E3A73D%22 text-anchor=%22middle%22 font-family=%22sans-serif%22 font-weight=%22700%22>O</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0E1512;
+  --bg-alt:#141D18;
+  --card:#182219;
+  --ink:#F4F1E9;
+  --muted:#A9B3AA;
+  --muted-2:#77837B;
+  --gold:#E3A73D;
+  --gold-deep:#C88A24;
+  --emerald:#2C8560;
+  --emerald-deep:#1F6E4F;
+  --line:#263129;
+  --line-soft:#1D2822;
+  --radius:16px;
+  --wa-number:22675462310;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:'Inter',sans-serif;
+  font-size:16px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+img{max-width:100%;display:block;}
+a{color:inherit;text-decoration:none;}
+ul{list-style:none;}
+button{font-family:inherit;cursor:pointer;}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px;}
+h1,h2,h3,h4{font-family:'Sora',sans-serif;font-weight:700;letter-spacing:-0.01em;color:var(--ink);}
+.eyebrow{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:12px;
+  letter-spacing:0.14em;
+  text-transform:uppercase;
+  color:var(--gold);
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  margin-bottom:14px;
+}
+.eyebrow::before{content:"";width:18px;height:1px;background:var(--gold);}
+.section{padding:88px 0;position:relative;}
+.section-head{max-width:640px;margin-bottom:48px;}
+.section-head p{color:var(--muted);font-size:16px;margin-top:12px;}
+.section-alt{background:var(--bg-alt);}
+
+/* stripe pattern - inspired by local woven textile bands, kept abstract */
+.stripe-divider{
+  height:10px;
+  background:repeating-linear-gradient(115deg,var(--gold) 0 10px,transparent 10px 22px,var(--emerald-deep) 22px 32px,transparent 32px 44px);
+  opacity:0.9;
+}
+
+/* ---------- Header ---------- */
+header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(14,21,18,0.88);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line-soft);
+}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:16px 24px;max-width:1120px;margin:0 auto;}
+.logo{display:flex;align-items:center;gap:10px;font-family:'Sora',sans-serif;font-weight:700;font-size:19px;}
+.logo-mark{
+  width:34px;height:34px;border-radius:9px;
+  background:linear-gradient(135deg,var(--gold),var(--emerald-deep));
+  display:flex;align-items:center;justify-content:center;
+  color:var(--bg);font-weight:800;font-size:17px;
+}
+.nav-links{display:flex;gap:30px;align-items:center;}
+.nav-links a{font-size:14.5px;color:var(--muted);font-weight:500;transition:color .2s;}
+.nav-links a:hover{color:var(--ink);}
+.nav-cta{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--gold);color:#1B1204;
+  padding:10px 18px;border-radius:999px;font-weight:600;font-size:14px;
+  transition:background .2s,transform .2s;
+}
+.nav-cta:hover{background:var(--gold-deep);transform:translateY(-1px);}
+.burger{display:none;background:none;border:none;color:var(--ink);}
+.mobile-menu{
+  display:none;flex-direction:column;gap:2px;
+  background:var(--bg-alt);border-top:1px solid var(--line-soft);
+  padding:8px 24px 20px;
+}
+.mobile-menu a{padding:12px 0;font-size:15px;color:var(--muted);border-bottom:1px solid var(--line-soft);}
+.mobile-menu.open{display:flex;}
+
+/* ---------- Hero ---------- */
+.hero{
+  padding:64px 0 60px;
+  position:relative;
+  background:
+    radial-gradient(ellipse 620px 380px at 82% -8%, rgba(227,167,61,0.16), transparent 65%),
+    radial-gradient(ellipse 520px 340px at -5% 30%, rgba(44,133,96,0.16), transparent 65%);
+}
+.hero-grid{display:grid;grid-template-columns:1.1fr 0.9fr;gap:48px;align-items:center;}
+.hero h1{font-size:clamp(32px,5vw,50px);line-height:1.08;margin-bottom:20px;}
+.hero h1 span{color:var(--gold);}
+.hero-sub{color:var(--muted);font-size:17px;max-width:480px;margin-bottom:32px;}
+.hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:28px;}
+.btn{
+  display:inline-flex;align-items:center;gap:9px;
+  padding:15px 24px;border-radius:12px;
+  font-weight:600;font-size:15px;
+  transition:transform .2s, background .2s, border-color .2s;
+  border:1px solid transparent;
+}
+.btn-primary{background:var(--gold);color:#1B1204;}
+.btn-primary:hover{background:var(--gold-deep);transform:translateY(-2px);}
+.btn-outline{border-color:var(--line);color:var(--ink);}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold);}
+.hero-trust{display:flex;gap:22px;flex-wrap:wrap;color:var(--muted-2);font-size:13px;}
+.hero-trust b{color:var(--ink);font-family:'IBM Plex Mono',monospace;font-size:15px;display:block;}
+
+.hero-visual{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:20px;
+  padding:26px;
+  position:relative;
+}
+.hero-visual .tag{
+  font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--muted-2);
+  text-transform:uppercase;letter-spacing:.1em;margin-bottom:16px;
+}
+.service-preview{
+  display:flex;align-items:center;gap:14px;
+  padding:14px;border-radius:12px;background:var(--bg-alt);
+  border:1px solid var(--line-soft);margin-bottom:10px;
+}
+.service-preview:last-child{margin-bottom:0;}
+.service-icon{
+  width:38px;height:38px;border-radius:10px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(227,167,61,0.12);color:var(--gold);
+}
+.service-preview .t{font-size:14px;font-weight:600;color:var(--ink);}
+.service-preview .d{font-size:12.5px;color:var(--muted-2);}
+
+/* ---------- Floating WhatsApp ---------- */
+.wa-float{
+  position:fixed;bottom:22px;right:22px;z-index:60;
+  width:58px;height:58px;border-radius:999px;
+  background:#25D366;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 8px 24px rgba(0,0,0,0.35);
+  animation:pulseWa 2.6s ease-in-out infinite;
+}
+@keyframes pulseWa{0%,100%{transform:scale(1);}50%{transform:scale(1.06);}}
+@media (prefers-reduced-motion: reduce){.wa-float{animation:none;} .wa-float{transform:none;}}
+
+/* ---------- Services ---------- */
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+.service-card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:26px;display:flex;flex-direction:column;transition:border-color .2s,transform .2s;
+}
+.service-card:hover{border-color:var(--gold);transform:translateY(-3px);}
+.service-card .num{font-family:'IBM Plex Mono',monospace;color:var(--muted-2);font-size:12px;margin-bottom:14px;}
+.service-card h3{font-size:18px;margin-bottom:10px;}
+.service-card p{color:var(--muted);font-size:14px;margin-bottom:18px;flex:1;}
+.price-list{border-top:1px solid var(--line-soft);padding-top:14px;display:flex;flex-direction:column;gap:8px;}
+.price-row{display:flex;justify-content:space-between;font-size:13px;}
+.price-row .label{color:var(--muted);}
+.price-row .amount{font-family:'IBM Plex Mono',monospace;color:var(--gold);font-weight:600;}
+.price-note{font-size:11px;color:var(--muted-2);margin-top:6px;font-style:italic;}
+
+/* ---------- Portfolio ---------- */
+.filter-bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:32px;}
+.filter-btn{
+  padding:9px 16px;border-radius:999px;border:1px solid var(--line);
+  background:transparent;color:var(--muted);font-size:13.5px;font-weight:500;
+  transition:all .2s;
+}
+.filter-btn.active,.filter-btn:hover{border-color:var(--gold);color:var(--gold);}
+.portfolio-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+.portfolio-item{
+  border-radius:14px;overflow:hidden;border:1px solid var(--line);
+  background:var(--card);
+}
+.portfolio-thumb{
+  height:150px;display:flex;align-items:center;justify-content:center;
+  position:relative;color:rgba(244,241,233,0.5);
+}
+.portfolio-thumb::after{
+  content:"APERÇU";font-family:'IBM Plex Mono',monospace;font-size:10px;
+  letter-spacing:.14em;position:absolute;bottom:10px;left:12px;color:rgba(244,241,233,0.55);
+}
+.portfolio-body{padding:16px;}
+.portfolio-cat{font-size:11px;color:var(--gold);font-family:'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px;}
+.portfolio-body h4{font-size:15px;margin-bottom:4px;}
+.portfolio-body p{font-size:12.5px;color:var(--muted-2);}
+.portfolio-item[data-cat="graphisme"] .portfolio-thumb{background:linear-gradient(135deg,#3A2A0F,#1D2822);}
+.portfolio-item[data-cat="video"] .portfolio-thumb{background:linear-gradient(135deg,#1F2A24,#3A1F14);}
+.portfolio-item[data-cat="formation"] .portfolio-thumb{background:linear-gradient(135deg,#122A1F,#2A2410);}
+.portfolio-item[data-cat="web"] .portfolio-thumb{background:linear-gradient(135deg,#1A2E27,#241A0C);}
+.portfolio-item[data-cat="numerique"] .portfolio-thumb{background:linear-gradient(135deg,#2A1F3A,#14241F);}
+.fictif-note{
+  text-align:center;color:var(--muted-2);font-size:12.5px;margin-top:24px;font-style:italic;
+}
+
+/* ---------- Formations ---------- */
+.formations-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;}
+.formation-card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:28px;position:relative;overflow:hidden;
+}
+.formation-card.featured{border-color:var(--gold);}
+.formation-badge{
+  position:absolute;top:0;right:0;background:var(--gold);color:#1B1204;
+  font-size:11px;font-weight:700;padding:6px 14px;border-radius:0 0 0 12px;
+  font-family:'IBM Plex Mono',monospace;letter-spacing:.05em;
+}
+.formation-card h3{font-size:19px;margin-bottom:8px;}
+.formation-card .meta{display:flex;gap:16px;color:var(--muted-2);font-size:12.5px;margin-bottom:16px;}
+.formation-card ul{display:flex;flex-direction:column;gap:8px;margin-bottom:22px;}
+.formation-card li{font-size:13.5px;color:var(--muted);display:flex;gap:8px;align-items:flex-start;}
+.formation-card li svg{flex-shrink:0;margin-top:3px;color:var(--emerald);}
+.formation-price{font-family:'IBM Plex Mono',monospace;font-size:22px;color:var(--gold);font-weight:600;margin-bottom:16px;}
+.formation-price span{font-size:12px;color:var(--muted-2);font-weight:400;}
+
+/* ---------- About ---------- */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;}
+.about-grid p{color:var(--muted);margin-bottom:16px;font-size:15.5px;}
+.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px;}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;text-align:center;}
+.stat b{font-family:'Sora',sans-serif;font-size:26px;color:var(--gold);display:block;}
+.stat span{font-size:11.5px;color:var(--muted-2);}
+.values-list{display:flex;flex-direction:column;gap:18px;}
+.value-item{display:flex;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;}
+.value-icon{width:38px;height:38px;border-radius:10px;background:rgba(44,133,96,0.14);color:var(--emerald);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.value-item h4{font-size:15px;margin-bottom:4px;}
+.value-item p{font-size:13px;color:var(--muted-2);}
+
+/* ---------- Testimonials ---------- */
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+.testi-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;}
+.testi-stars{color:var(--gold);font-size:14px;margin-bottom:14px;letter-spacing:2px;}
+.testi-card p{font-size:14px;color:var(--ink);margin-bottom:18px;line-height:1.65;}
+.testi-person{display:flex;align-items:center;gap:12px;}
+.testi-avatar{
+  width:38px;height:38px;border-radius:999px;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Sora',sans-serif;font-weight:700;font-size:13px;color:#1B1204;
+}
+.testi-person .name{font-size:13.5px;font-weight:600;color:var(--ink);}
+.testi-person .role{font-size:12px;color:var(--muted-2);}
+
+/* ---------- FAQ ---------- */
+.faq-list{max-width:760px;}
+.faq-item{border-bottom:1px solid var(--line-soft);}
+.faq-q{
+  width:100%;display:flex;justify-content:space-between;align-items:center;
+  padding:20px 0;background:none;border:none;color:var(--ink);
+  font-family:'Sora',sans-serif;font-weight:600;font-size:15.5px;text-align:left;
+}
+.faq-q .plus{color:var(--gold);font-size:20px;transition:transform .25s;flex-shrink:0;margin-left:16px;}
+.faq-item.open .plus{transform:rotate(45deg);}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;}
+.faq-a p{color:var(--muted);font-size:14px;padding-bottom:20px;max-width:640px;}
+.faq-item.open .faq-a{max-height:220px;}
+
+/* ---------- Contact ---------- */
+.contact-grid{display:grid;grid-template-columns:0.9fr 1.1fr;gap:40px;}
+.contact-cards{display:flex;flex-direction:column;gap:14px;}
+.contact-card{
+  display:flex;align-items:center;gap:14px;
+  background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;
+  transition:border-color .2s;
+}
+.contact-card:hover{border-color:var(--gold);}
+.contact-card .ci{width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.contact-card .ci.wa{background:rgba(37,211,102,0.15);color:#25D366;}
+.contact-card .ci.tel{background:rgba(227,167,61,0.14);color:var(--gold);}
+.contact-card .ci.mail{background:rgba(44,133,96,0.14);color:var(--emerald);}
+.contact-card .cl{font-size:11.5px;color:var(--muted-2);text-transform:uppercase;letter-spacing:.06em;}
+.contact-card .cv{font-size:14.5px;font-weight:600;color:var(--ink);}
+
+.form-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;}
+.form-field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px;}
+.form-field label{font-size:12.5px;color:var(--muted);font-weight:500;}
+.form-field input,.form-field select,.form-field textarea{
+  background:var(--bg-alt);border:1px solid var(--line);border-radius:10px;
+  padding:12px 14px;color:var(--ink);font-family:'Inter',sans-serif;font-size:14.5px;outline:none;
+}
+.form-field input:focus,.form-field select:focus,.form-field textarea:focus{border-color:var(--gold);}
+.form-field textarea{resize:vertical;min-height:100px;}
+.form-submit{
+  width:100%;background:var(--gold);color:#1B1204;border:none;border-radius:12px;
+  padding:15px;font-weight:700;font-size:15px;margin-top:6px;transition:background .2s;
+}
+.form-submit:hover{background:var(--gold-deep);}
+.form-success{
+  display:none;background:rgba(44,133,96,0.14);border:1px solid var(--emerald-deep);
+  color:var(--emerald);padding:14px 16px;border-radius:10px;font-size:13.5px;margin-top:14px;
+}
+.form-success.show{display:block;}
+
+/* ---------- Footer ---------- */
+footer{background:var(--bg-alt);border-top:1px solid var(--line-soft);padding:48px 0 24px;}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px;margin-bottom:36px;}
+.footer-brand p{color:var(--muted-2);font-size:13px;margin-top:12px;max-width:260px;}
+.footer-col h5{font-size:13px;color:var(--ink);margin-bottom:14px;text-transform:uppercase;letter-spacing:.06em;}
+.footer-col a{display:block;color:var(--muted-2);font-size:13.5px;margin-bottom:10px;transition:color .2s;}
+.footer-col a:hover{color:var(--gold);}
+.footer-bottom{
+  border-top:1px solid var(--line-soft);padding-top:20px;
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
+  color:var(--muted-2);font-size:12.5px;
+}
+
+/* ---------- Reveal animation ---------- */
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease;}
+.reveal.in{opacity:1;transform:translateY(0);}
+@media (prefers-reduced-motion: reduce){.reveal{opacity:1;transform:none;transition:none;}}
+
+/* ---------- Responsive ---------- */
+@media (max-width:960px){
+  .hero-grid{grid-template-columns:1fr;}
+  .services-grid{grid-template-columns:repeat(2,1fr);}
+  .portfolio-grid{grid-template-columns:repeat(2,1fr);}
+  .formations-grid{grid-template-columns:1fr;}
+  .about-grid{grid-template-columns:1fr;gap:36px;}
+  .testi-grid{grid-template-columns:repeat(2,1fr);}
+  .contact-grid{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+}
+@media (max-width:680px){
+  .nav-links{display:none;}
+  .nav-cta{display:none;}
+  .burger{display:block;}
+  .section{padding:60px 0;}
+  .services-grid,.portfolio-grid,.testi-grid{grid-template-columns:1fr;}
+  .form-row{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr;gap:24px;}
+  .hero{padding:40px 0 40px;}
+  .stats-row{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header>
+  <nav class="nav">
+    <a href="#accueil" class="logo"><span class="logo-mark">O</span>Obel Digital</a>
+    <div class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#portfolio">Réalisations</a>
+      <a href="#formations">Formations</a>
+      <a href="#apropos">À propos</a>
+      <a href="#temoignages">Avis</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a class="nav-cta" href="https://wa.me/22675462310?text=Bonjour%20Obel%20Digital%2C%20je%20souhaite%20passer%20une%20commande" target="_blank" rel="noopener">Commander sur WhatsApp</a>
+    <button class="burger" id="burgerBtn" aria-label="Ouvrir le menu">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </nav>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#services">Services</a>
+    <a href="#portfolio">Réalisations</a>
+    <a href="#formations">Formations</a>
+    <a href="#apropos">À propos</a>
+    <a href="#temoignages">Avis</a>
+    <a href="#faq">FAQ</a>
+    <a href="#contact">Contact</a>
+    <a href="https://wa.me/22675462310" target="_blank" rel="noopener" style="color:#E3A73D;font-weight:600;">Commander sur WhatsApp →</a>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="accueil">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Obel Digital Services · Burkina Faso</span>
+      <h1>Création, assistance et solutions numériques pour <span>particuliers, professionnels et entreprises</span>.</h1>
+      <p class="hero-sub">Du site web qui vous représente à la démarche administrative en ligne, en passant par la vente de vos contenus numériques et la gestion de votre tontine : une équipe locale qui s'occupe de votre présence numérique, rapidement et sans complications.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://wa.me/22675462310?text=Bonjour%20Obel%20Digital%2C%20je%20souhaite%20passer%20une%20commande" target="_blank" rel="noopener">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 1.67c2.19 0 4.25.85 5.79 2.4a8.2 8.2 0 0 1 2.41 5.84c0 4.55-3.7 8.25-8.25 8.25a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.39c0-4.55 3.7-8.24 8.29-8.24zm-3.1 4.53c-.16 0-.42.06-.64.31-.22.25-.85.83-.85 2.02s.87 2.35.99 2.51c.12.16 1.7 2.6 4.13 3.55 2.02.79 2.43.63 2.87.6.44-.04 1.42-.58 1.62-1.14.2-.56.2-1.04.14-1.14-.06-.1-.22-.16-.46-.28-.24-.13-1.42-.7-1.64-.78-.22-.08-.38-.13-.54.13-.16.25-.62.78-.76.94-.14.16-.28.18-.52.06-.24-.13-1.02-.38-1.94-1.2-.72-.64-1.2-1.43-1.34-1.68-.14-.25-.02-.38.11-.51.11-.11.24-.28.36-.42.12-.14.16-.25.24-.41.08-.16.04-.31-.02-.44-.06-.13-.54-1.32-.75-1.8-.2-.47-.4-.4-.55-.41-.14-.01-.3-.01-.46-.01z"/></svg>
+          Commander sur WhatsApp
+        </a>
+        <a class="btn btn-outline" href="#services">Voir les services</a>
+      </div>
+      <div class="hero-trust">
+        <div><b>48h</b> Délai moyen de livraison visuel</div>
+        <div><b>+120</b> Démarches en ligne accompagnées*</div>
+        <div><b>5</b> Domaines de service couverts</div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="tag">Ce que nous faisons pour vous</div>
+      <div class="service-preview">
+        <div class="service-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></div>
+        <div><div class="t">Sites web, visuels &amp; vidéos</div><div class="d">Sites vitrine, affiches, flyers, montages</div></div>
+      </div>
+      <div class="service-preview">
+        <div class="service-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg></div>
+        <div><div class="t">Démarches en ligne</div><div class="d">e-bulletin, eCasier et autres démarches</div></div>
+      </div>
+      <div class="service-preview">
+        <div class="service-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
+        <div><div class="t">Livres audio &amp; PDF</div><div class="d">Contenus numériques prêts à télécharger</div></div>
+      </div>
+      <div class="service-preview">
+        <div class="service-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 4-8 4-8-4 8-4z"/><path d="M4 11v6l8 4 8-4v-6"/></svg></div>
+        <div><div class="t">Formations digitales</div><div class="d">Outils, IA et logiciels pratiques</div></div>
+      </div>
+      <div class="service-preview">
+        <div class="service-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+        <div><div class="t">Gestion de tontine</div><div class="d">Suivi des cotisations et des tours</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="stripe-divider"></div>
+
+<!-- ================= SERVICES ================= -->
+<section class="section" id="services">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Prestations</span>
+      <h2>Cinq domaines, une seule adresse</h2>
+      <p>Des tarifs indicatifs simples, pensés pour les particuliers, les entrepreneurs et les organisations. Chaque prestation peut être ajustée à votre besoin — demandez un devis précis en un message.</p>
+    </div>
+
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="num">01</div>
+        <h3>Sites web, création graphique &amp; vidéo</h3>
+        <p>Sites vitrine, affiches, flyers, visuels publicitaires et montages vidéo courts, adaptés au web, aux réseaux sociaux et à l'impression.</p>
+        <div class="price-list">
+          <div class="price-row"><span class="label">Site web vitrine</span><span class="amount">dès 25 000 F</span></div>
+          <div class="price-row"><span class="label">Affiche / flyer</span><span class="amount">dès 2 000 F</span></div>
+          <div class="price-row"><span class="label">Pack 5 visuels réseaux</span><span class="amount">dès 8 000 F</span></div>
+          <div class="price-row"><span class="label">Montage vidéo court</span><span class="amount">dès 10 000 F</span></div>
+        </div>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="num">02</div>
+        <h3>Assistance démarches en ligne</h3>
+        <p>Accompagnement pour vos démarches numériques : vente en ligne, e-bulletin, eCasier judiciaire et autres démarches administratives.</p>
+        <div class="price-list">
+          <div class="price-row"><span class="label">Démarche unique</span><span class="amount">dès 2 000 F</span></div>
+          <div class="price-row"><span class="label">Suivi complet du dossier</span><span class="amount">dès 5 000 F</span></div>
+        </div>
+        <div class="price-note">Frais officiels de la démarche non inclus.</div>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="num">03</div>
+        <h3>Vente de livres audio &amp; PDF</h3>
+        <p>Catalogue de contenus numériques — livres pratiques, guides et supports audio — livrés par téléchargement après commande.</p>
+        <div class="price-list">
+          <div class="price-row"><span class="label">Livre au format PDF</span><span class="amount">500 F</span></div>
+          <div class="price-row"><span class="label">Livre audio</span><span class="amount">1 000 F</span></div>
+          <div class="price-row"><span class="label">Pack 5 titres</span><span class="amount">2 000 F</span></div>
+        </div>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="num">04</div>
+        <h3>Formations digitales</h3>
+        <p>Sessions pratiques sur les outils numériques, l'intelligence artificielle et les logiciels du quotidien.</p>
+        <div class="price-list">
+          <div class="price-row"><span class="label">Session découverte (2h)</span><span class="amount">5 000 F</span></div>
+          <div class="price-row"><span class="label">Parcours complet IA (4 sem.)</span><span class="amount">25 000 F</span></div>
+        </div>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="num">05</div>
+        <h3>Gestion de tontine</h3>
+        <p>Mise en place et suivi numérique de votre tontine : ordre des tours, rappels de cotisation et historique des paiements.</p>
+        <div class="price-list">
+          <div class="price-row"><span class="label">Mise en place du groupe</span><span class="amount">10 000 F</span></div>
+          <div class="price-row"><span class="label">Suivi mensuel</span><span class="amount">5 000 F/mois</span></div>
+        </div>
+      </div>
+
+      <div class="service-card reveal" style="background:linear-gradient(160deg,rgba(227,167,61,0.1),rgba(44,133,96,0.08));">
+        <div class="num">+</div>
+        <h3>Besoin sur-mesure ?</h3>
+        <p>Chaque projet est différent. Décrivez votre besoin sur WhatsApp et recevez une estimation de prix et de délai sous 24h.</p>
+        <a class="btn btn-primary" style="align-self:flex-start;margin-top:auto;" href="https://wa.me/22675462310?text=Bonjour%2C%20j%27aimerais%20un%20devis%20personnalis%C3%A9" target="_blank" rel="noopener">Demander un devis</a>
+      </div>
+    </div>
+    <p class="price-note" style="text-align:center;margin-top:28px;">* Tarifs indicatifs en francs CFA (FCFA), donnés à titre d'exemple et modifiables sans préavis.</p>
+  </div>
+</section>
+
+<!-- ================= PORTFOLIO ================= -->
+<section class="section section-alt" id="portfolio">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Réalisations</span>
+      <h2>Aperçu de nos projets</h2>
+      <p>Une sélection d'exemples représentatifs de notre travail. Ces réalisations sont fictives et seront remplacées par votre portfolio réel.</p>
+    </div>
+
+    <div class="filter-bar reveal">
+      <button class="filter-btn active" data-filter="tous">Tous</button>
+      <button class="filter-btn" data-filter="graphisme">Graphisme</button>
+      <button class="filter-btn" data-filter="video">Vidéo</button>
+      <button class="filter-btn" data-filter="formation">Formation</button>
+      <button class="filter-btn" data-filter="web">Sites web</button>
+      <button class="filter-btn" data-filter="numerique">Livres numériques</button>
+    </div>
+
+    <div class="portfolio-grid" id="portfolioGrid">
+      <div class="portfolio-item reveal" data-cat="graphisme"><div class="portfolio-thumb"></div><div class="portfolio-body"><div class="portfolio-cat">Graphisme</div><h4>Affiche évènement culturel</h4><p>Exemple — visuel promotionnel</p></div></div>
+      <div class="portfolio-item reveal" data-cat="video"><div class="portfolio-thumb"></div><div class="portfolio-body"><div class="portfolio-cat">Vidéo</div><h4>Spot réseaux sociaux — restaurant</h4><p>Exemple — montage 30 secondes</p></div></div>
+      <div class="portfolio-item reveal" data-cat="graphisme"><div class="portfolio-thumb"></div><div class="portfolio-body"><div class="portfolio-cat">Graphisme</div><h4>Flyer promotionnel boutique</h4><p>Exemple — campagne saisonnière</p></div></div>
+      <div class="portfolio-item reveal" data-cat="formation"><div class="portfolio-thumb"></div><div class="portfolio-body"><div class="portfolio-cat">Formation</div><h4>Atelier IA pour entrepreneurs</h4><p>Exemple — session de groupe</p></div></div>
+      <div class="portfolio-item reveal" data-cat="web"><div class="portfolio-thumb"></div><div class="portfolio-body"><div class="portfolio-cat">Sites web</div><h4>Site vitrine PME</h4><p>Exemple — site one-page responsive</p></div></div>
+      <div class="portfolio-item reveal" data-cat="video"><div class="portfolio-thumb"></div><div class="portfolio-body"><div class="portfolio-cat">Vidéo</div><h4>Présentation produit</h4><p>Exemple — montage vertical</p></div></div>
+      <div class="portfolio-item reveal" data-cat="graphisme"><div class="portfolio-thumb"></div><div class="portfolio-body"><div class="portfolio-cat">Graphisme</div><h4>Identité visuelle simplifiée</h4><p>Exemple — logo et déclinaisons</p></div></div>
+      <div class="portfolio-item reveal" data-cat="formation"><div class="portfolio-thumb"></div><div class="portfolio-body"><div class="portfolio-cat">Formation</div><h4>Initiation aux démarches en ligne</h4><p>Exemple — session particuliers</p></div></div>
+      <div class="portfolio-item reveal" data-cat="web"><div class="portfolio-thumb"></div><div class="portfolio-body"><div class="portfolio-cat">Sites web</div><h4>Interface de suivi de tontine</h4><p>Exemple — tableau de bord de groupe</p></div></div>
+      <div class="portfolio-item reveal" data-cat="numerique"><div class="portfolio-thumb"></div><div class="portfolio-body"><div class="portfolio-cat">Livres numériques</div><h4>Couverture &amp; mise en page ebook</h4><p>Exemple — guide pratique au format PDF</p></div></div>
+      <div class="portfolio-item reveal" data-cat="numerique"><div class="portfolio-thumb"></div><div class="portfolio-body"><div class="portfolio-cat">Livres numériques</div><h4>Production livre audio</h4><p>Exemple — narration et montage</p></div></div>
+    </div>
+    <p class="fictif-note">Visuels d'exemple à titre d'illustration — à remplacer par vos réalisations réelles.</p>
+  </div>
+</section>
+
+<!-- ================= FORMATIONS ================= -->
+<section class="section" id="formations">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Formations</span>
+      <h2>Apprenez à votre rythme, avec un formateur local</h2>
+      <p>Des formations pratiques, en présentiel ou en ligne, pour maîtriser les outils numériques utiles au quotidien et dans votre activité.</p>
+    </div>
+    <div class="formations-grid">
+      <div class="formation-card reveal">
+        <h3>Session découverte</h3>
+        <div class="meta"><span>2 heures</span><span>En ligne ou présentiel</span></div>
+        <ul>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Prise en main d'un outil ou logiciel au choix</li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Support récapitulatif fourni</li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Idéal pour tester avant un parcours complet</li>
+        </ul>
+        <div class="formation-price">5 000 F <span>/ session</span></div>
+        <a class="btn btn-outline" href="https://wa.me/22675462310?text=Bonjour%2C%20je%20souhaite%20m%27inscrire%20%C3%A0%20la%20session%20d%C3%A9couverte" target="_blank" rel="noopener">S'inscrire sur WhatsApp</a>
+      </div>
+      <div class="formation-card featured reveal">
+        <span class="formation-badge">Populaire</span>
+        <h3>Parcours complet outils &amp; IA</h3>
+        <div class="meta"><span>4 semaines</span><span>2 séances / semaine</span></div>
+        <ul>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Bureautique, communication digitale et IA pratique</li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Suivi individuel et exercices concrets</li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Attestation de participation en fin de parcours</li>
+        </ul>
+        <div class="formation-price">25 000 F <span>/ parcours</span></div>
+        <a class="btn btn-primary" href="https://wa.me/22675462310?text=Bonjour%2C%20je%20souhaite%20m%27inscrire%20au%20parcours%20complet" target="_blank" rel="noopener">S'inscrire sur WhatsApp</a>
+      </div>
+    </div>
+    <p class="price-note" style="text-align:center;margin-top:24px;">Réservation de formation par WhatsApp pour le moment — un espace de réservation en ligne est prévu prochainement.</p>
+  </div>
+</section>
+
+<div class="stripe-divider"></div>
+
+<!-- ================= À PROPOS ================= -->
+<section class="section section-alt" id="apropos">
+  <div class="wrap about-grid">
+    <div class="reveal">
+      <span class="eyebrow">À propos</span>
+      <h2 style="margin-bottom:18px;">Une équipe locale, proche de vous</h2>
+      <p>Obel Digital Services accompagne particuliers, entrepreneurs et organisations du Burkina Faso dans leurs besoins numériques du quotidien : de la création d'un visuel à la réalisation d'une démarche administrative en ligne.</p>
+      <p>Notre approche : simplifier le numérique. Nous parlons un langage clair, nous répondons vite sur WhatsApp, et nous nous adaptons à votre budget comme à votre niveau de familiarité avec les outils digitaux.</p>
+      <div class="stats-row">
+        <div class="stat"><b>2023</b><span>Année de lancement*</span></div>
+        <div class="stat"><b>+300</b><span>Clients accompagnés*</span></div>
+        <div class="stat"><b>24h</b><span>Délai moyen de réponse</span></div>
+      </div>
+    </div>
+    <div class="values-list reveal">
+      <div class="value-item">
+        <div class="value-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+        <div><h4>Rapidité</h4><p>Réponse et livraison dans des délais courts, adaptés à vos urgences.</p></div>
+      </div>
+      <div class="value-item">
+        <div class="value-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3 7h7l-5.5 4.5L18.5 21 12 16.5 5.5 21l2-7.5L2 9h7z"/></svg></div>
+        <div><h4>Qualité accessible</h4><p>Un rendu professionnel, à des tarifs pensés pour le marché local.</p></div>
+      </div>
+      <div class="value-item">
+        <div class="value-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+        <div><h4>Proximité</h4><p>Une équipe joignable directement sur WhatsApp, sans intermédiaire.</p></div>
+      </div>
+      <div class="value-item">
+        <div class="value-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="16" r="1.5"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+        <div><h4>Confiance</h4><p>Confidentialité de vos données personnelles et administratives.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TÉMOIGNAGES ================= -->
+<section class="section" id="temoignages">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Témoignages</span>
+      <h2>Ce que nos clients en disent</h2>
+      <p>Exemples de témoignages fictifs, à remplacer par les avis réels de vos clients.</p>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card reveal">
+        <div class="testi-stars">★★★★★</div>
+        <p>« J'ai eu mon eCasier en quelques jours sans me déplacer plusieurs fois. Un vrai gain de temps. »</p>
+        <div class="testi-person">
+          <div class="testi-avatar" style="background:#E3A73D;">AK</div>
+          <div><div class="name">Aïcha K. <span style="color:var(--muted-2);font-weight:400;">(exemple)</span></div><div class="role">Particulière, Ouagadougou</div></div>
+        </div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="testi-stars">★★★★★</div>
+        <p>« Les visuels pour le lancement de ma boutique étaient prêts à temps et très professionnels. »</p>
+        <div class="testi-person">
+          <div class="testi-avatar" style="background:#2C8560;">SO</div>
+          <div><div class="name">Salif O. <span style="color:var(--muted-2);font-weight:400;">(exemple)</span></div><div class="role">Entrepreneur, Bobo-Dioulasso</div></div>
+        </div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="testi-stars">★★★★★</div>
+        <p>« Notre tontine de quartier est maintenant suivie proprement, chacun voit qui a payé et qui reçoit. »</p>
+        <div class="testi-person">
+          <div class="testi-avatar" style="background:#C88A24;">RM</div>
+          <div><div class="name">Ramata M. <span style="color:var(--muted-2);font-weight:400;">(exemple)</span></div><div class="role">Responsable de groupe, Ouagadougou</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="section section-alt" id="faq">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Questions fréquentes</span>
+      <h2>Tout ce qu'il faut savoir</h2>
+    </div>
+    <div class="faq-list reveal">
+      <div class="faq-item">
+        <button class="faq-q">Comment passer une commande ?<span class="plus">+</span></button>
+        <div class="faq-a"><p>Le plus simple est de nous écrire sur WhatsApp en décrivant votre besoin. Nous répondons avec une estimation de prix et de délai, généralement sous 24h.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Quels moyens de paiement acceptez-vous ?<span class="plus">+</span></button>
+        <div class="faq-a"><p>Mobile Money (Orange Money, Moov Money) et espèces sont acceptés actuellement. Le paiement en ligne directement sur le site est prévu prochainement.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Combien de temps pour recevoir mes documents ou visuels ?<span class="plus">+</span></button>
+        <div class="faq-a"><p>En moyenne 48h pour un visuel simple, et selon le délai officiel de l'administration pour les démarches en ligne. Un délai précis vous est toujours communiqué avant validation.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Intervenez-vous en dehors de Ouagadougou ?<span class="plus">+</span></button>
+        <div class="faq-a"><p>Oui, la majorité de nos services sont réalisables à distance. Pour les prestations nécessitant une présence physique, nous précisons les zones couvertes au cas par cas.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Mes documents personnels sont-ils en sécurité ?<span class="plus">+</span></button>
+        <div class="faq-a"><p>Oui. Vos documents et informations administratives sont traités de manière confidentielle et ne sont utilisés que pour la démarche demandée.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Puis-je réserver une formation à l'avance ?<span class="plus">+</span></button>
+        <div class="faq-a"><p>Oui, via WhatsApp pour le moment. Un espace de réservation en ligne avec calendrier est prévu dans une prochaine version du site.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Comment reçoit-on un livre audio ou PDF acheté ?<span class="plus">+</span></button>
+        <div class="faq-a"><p>Après confirmation du paiement, le fichier vous est envoyé directement par WhatsApp ou email. Un espace client avec téléchargement automatique est prévu dans une prochaine version du site.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="section" id="contact">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Contact</span>
+      <h2>Discutons de votre projet</h2>
+      <p>Écrivez-nous sur WhatsApp pour une réponse rapide, ou envoyez une demande détaillée via le formulaire.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-cards reveal">
+        <a class="contact-card" href="https://wa.me/22675462310" target="_blank" rel="noopener">
+          <div class="ci wa"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2z"/></svg></div>
+          <div><div class="cl">WhatsApp</div><div class="cv">+226 75 46 23 10</div></div>
+        </a>
+        <a class="contact-card" href="tel:+22678402546">
+          <div class="ci tel"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+          <div><div class="cl">Téléphone</div><div class="cv">+226 78 40 25 46</div></div>
+        </a>
+        <a class="contact-card" href="mailto:obecrypto@gmail.com">
+          <div class="ci mail"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z" style="display:none;"/><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg></div>
+          <div><div class="cl">Email</div><div class="cv">obecrypto@gmail.com</div></div>
+        </a>
+        <div class="contact-card" style="cursor:default;">
+          <div class="ci tel"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <div><div class="cl">Localisation</div><div class="cv">Ziniaré, Burkina Faso</div></div>
+        </div>
+      </div>
+
+      <div class="form-card reveal">
+        <form id="quoteForm">
+          <div class="form-row">
+            <div class="form-field"><label>Nom complet</label><input type="text" required placeholder="Votre nom"></div>
+            <div class="form-field"><label>Téléphone / WhatsApp</label><input type="tel" required placeholder="+226 XX XX XX XX"></div>
+          </div>
+          <div class="form-field"><label>Service souhaité</label>
+            <select required>
+              <option value="">Choisissez un service</option>
+              <option>Site web, création graphique &amp; vidéo</option>
+              <option>Assistance démarches en ligne</option>
+              <option>Achat livre audio / PDF</option>
+              <option>Formation digitale</option>
+              <option>Gestion de tontine</option>
+              <option>Autre / sur-mesure</option>
+            </select>
+          </div>
+          <div class="form-field"><label>Décrivez votre besoin</label><textarea required placeholder="Expliquez-nous votre projet ou votre démarche…"></textarea></div>
+          <button type="submit" class="form-submit">Envoyer la demande de devis</button>
+          <div class="form-success" id="formSuccess">Merci ! Votre demande est prête à être envoyée — connectez ce formulaire à votre messagerie ou CRM pour la recevoir automatiquement. En attendant, contactez-nous directement sur WhatsApp pour une réponse immédiate.</div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#accueil" class="logo"><span class="logo-mark">O</span>Obel Digital</a>
+        <p>Création, assistance et solutions numériques pour particuliers, professionnels et organisations au Burkina Faso.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Services</h5>
+        <a href="#services">Sites web, graphisme &amp; vidéo</a>
+        <a href="#services">Démarches en ligne</a>
+        <a href="#services">Livres audio &amp; PDF</a>
+        <a href="#formations">Formations</a>
+        <a href="#services">Gestion de tontine</a>
+      </div>
+      <div class="footer-col">
+        <h5>Entreprise</h5>
+        <a href="#apropos">À propos</a>
+        <a href="#portfolio">Réalisations</a>
+        <a href="#temoignages">Témoignages</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <div class="footer-col">
+        <h5>Contact</h5>
+        <a href="https://wa.me/22675462310" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="tel:+22678402546">+226 78 40 25 46</a>
+        <a href="mailto:obecrypto@gmail.com">obecrypto@gmail.com</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Obel Digital Services. Tous droits réservés.</span>
+      <span>Coordonnées et tarifs fictifs — à personnaliser.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Floating WhatsApp button -->
+<a class="wa-float" href="https://wa.me/22675462310?text=Bonjour%20Obel%20Digital%2C%20j%27ai%20une%20question" target="_blank" rel="noopener" aria-label="Contacter sur WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="white"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 1.67c2.19 0 4.25.85 5.79 2.4a8.2 8.2 0 0 1 2.41 5.84c0 4.55-3.7 8.25-8.25 8.25a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.39c0-4.55 3.7-8.24 8.29-8.24zm-3.1 4.53c-.16 0-.42.06-.64.31-.22.25-.85.83-.85 2.02s.87 2.35.99 2.51c.12.16 1.7 2.6 4.13 3.55 2.02.79 2.43.63 2.87.6.44-.04 1.42-.58 1.62-1.14.2-.56.2-1.04.14-1.14-.06-.1-.22-.16-.46-.28-.24-.13-1.42-.7-1.64-.78-.22-.08-.38-.13-.54.13-.16.25-.62.78-.76.94-.14.16-.28.18-.52.06-.24-.13-1.02-.38-1.94-1.2-.72-.64-1.2-1.43-1.34-1.68-.14-.25-.02-.38.11-.51.11-.11.24-.28.36-.42.12-.14.16-.25.24-.41.08-.16.04-.31-.02-.44-.06-.13-.54-1.32-.75-1.8-.2-.47-.4-.4-.55-.41-.14-.01-.3-.01-.46-.01z"/></svg>
+</a>
+
+<script>
+// Mobile menu toggle
+document.getElementById('burgerBtn').addEventListener('click', function(){
+  document.getElementById('mobileMenu').classList.toggle('open');
+});
+document.querySelectorAll('.mobile-menu a').forEach(function(a){
+  a.addEventListener('click', function(){ document.getElementById('mobileMenu').classList.remove('open'); });
+});
+
+// Portfolio filter
+var filterBtns = document.querySelectorAll('.filter-btn');
+var portfolioItems = document.querySelectorAll('.portfolio-item');
+filterBtns.forEach(function(btn){
+  btn.addEventListener('click', function(){
+    filterBtns.forEach(function(b){ b.classList.remove('active'); });
+    btn.classList.add('active');
+    var f = btn.getAttribute('data-filter');
+    portfolioItems.forEach(function(item){
+      var show = (f === 'tous' || item.getAttribute('data-cat') === f);
+      item.style.display = show ? '' : 'none';
+    });
+  });
+});
+
+// FAQ accordion
+document.querySelectorAll('.faq-q').forEach(function(q){
+  q.addEventListener('click', function(){
+    var item = q.parentElement;
+    var wasOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(function(i){ i.classList.remove('open'); });
+    if(!wasOpen) item.classList.add('open');
+  });
+});
+
+// Contact form (client-side only placeholder — connect to backend/CRM later)
+document.getElementById('quoteForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  document.getElementById('formSuccess').classList.add('show');
+  this.reset();
+});
+
+// Reveal on scroll
+var revealEls = document.querySelectorAll('.reveal');
+if('IntersectionObserver' in window){
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){ entry.target.classList.add('in'); io.unobserve(entry.target); }
+    });
+  }, {threshold:0.12});
+  revealEls.forEach(function(el){ io.observe(el); });
+} else {
+  revealEls.forEach(function(el){ el.classList.add('in'); });
+}
+</script>
+
+</body>
+</html>
